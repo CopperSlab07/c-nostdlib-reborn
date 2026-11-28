@@ -11,7 +11,7 @@ extern user_ssize_t write(int fd, user_addr_t cbuf, user_size_t nbyte);
 
 user_ssize_t write_safe(int fd, user_addr_t cbuf, user_size_t nbyte){
     user_ssize_t result = 0;
-    if(nbyte > 0 && cbuf != NULL) result = write(fd, cbuf, nbyte);
+    if(nbyte > 0 && cbuf != (user_addr_t)0) result = write(fd, cbuf, nbyte);
     return result;
 }
 
@@ -26,32 +26,32 @@ size_t cstring_len(char *cstring){
     return result;
 }
 
-int main(int argc, char **argv, char **env){
+int main(int argc, char **argv/*, char **env*/){
     char **arguments = argv;
-    char **environments = env;
+    //char **environments = env;
     if(argc <= 1){
-        write(1, "--------------\n", 15);
-        write(1, "|Hello world!|\n", 15);
-        write(1, "--------------\n", 15);
+        write(1, (user_addr_t)"--------------\n", 15);
+        write(1, (user_addr_t)"|Hello world!|\n", 15);
+        write(1, (user_addr_t)"--------------\n", 15);
     }
 
     else {
-        write(1, "--------------\n", 15);
+        write(1, (user_addr_t)"--------------\n", 15);
         for(int i = 0; i < argc; i++){
-            write(1, "- |", 3);
-            write(1, arguments[i], cstring_len(arguments[i]));
-            write(1, "|\n", 2);
+            write(1, (user_addr_t)"- |", 3);
+            write(1, (user_addr_t)arguments[i], cstring_len(arguments[i]));
+            write(1, (user_addr_t)"|\n", 2);
         }
 //DANGEROUS! - FOR DEMONSTRATION PURPOSES ONLY! - DO NOT USE!
-
-        write(1, "--------------\n", 15);
+/*
+        write(1, (user_addr_t)"--------------\n", 15);
         for(int i = 0; environments[i] != NULL; i++){
-            write(1, "- |", 3);
-            write_safe(1, environments[i], cstring_len(environments[i]));
-            write(1, "|\n", 2);
+            write(1, (user_addr_t)"- |", 3);
+            write_safe(1, (user_addr_t)environments[i], cstring_len(environments[i]));
+            write(1, (user_addr_t)"|\n", 2);
         }
-
-        write(1, "--------------\n", 15);
+*/
+        write(1, (user_addr_t)"--------------\n", 15);
     }
 
     return 0;

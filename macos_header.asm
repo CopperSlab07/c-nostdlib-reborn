@@ -21,7 +21,7 @@ start:
         dec rdi
 
 ;;DANGEROUS! - FOR DEMONSTRATION PURPOSES ONLY! - DO NOT USE!
-        lea rdx, [rsp + 16 + (rdi) * 8]
+        ;lea rdx, [rsp + 16 + (rdi) * 8]
 
         call _main
         mov rdi, rax
