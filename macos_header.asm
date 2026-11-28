@@ -1,11 +1,23 @@
 section .text
 extern _main
 global _write
+global _mmap
+global _munmap
 global start
 global syscall_bsd
 
 _write:
         mov rax, 4
+        call syscall_bsd
+        ret
+
+_mmap:
+        mov rax, 197
+        call syscall_bsd
+        ret
+
+_munmap:
+        mov rax, 73
         call syscall_bsd
         ret
         

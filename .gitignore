@@ -2,4 +2,6 @@
 *.pdb
 run
 *.dSYM
-macos_header.o
+*.o
+docs
+mmap_test
