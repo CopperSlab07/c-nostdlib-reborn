@@ -1,0 +1,5 @@
+*.exe
+*.pdb
+run
+*.dSYM
+macos_header.o
